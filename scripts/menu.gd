@@ -930,6 +930,8 @@ class _Backdrop extends Control:
 			var cx := w * (i / 6.0)
 			var flat_top := theme_name == "desert"
 			var peak := h * 0.45 + (i % 3) * 18
+			if theme_name == "lowcountry":
+				peak = h * 0.54 + (i % 3) * 6  # flat lowcountry: a low treeline
 			var pts := PackedVector2Array([Vector2(cx - 220, h * 0.62), Vector2(cx - (90 if flat_top else 0), peak), Vector2(cx + (90 if flat_top else 0), peak), Vector2(cx + 220, h * 0.62)])
 			draw_colored_polygon(pts, (th["hill_a"] as Color).lerp(th["hill_b"], (i % 2) * 0.5))
 		for i in 10:

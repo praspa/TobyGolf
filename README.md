@@ -47,10 +47,11 @@ perfect lie.
 
 ## What's in 0.1
 
-- Three 18-hole courses (par 72 each, front and back nine of par 36), chosen on a course select screen. The scorecard reads like a real card: front nine + OUT, back nine + IN, total and +/-:
+- Four 18-hole courses, chosen on a course select screen. The scorecard reads like a real card: front nine + OUT, back nine + IN, total and +/-:
   - **Puppy Meadows** - traditional parkland: pines, ponds, friendly greens
   - **Barking Paradise** - tropical Caribbean: palms, ocean edges, island greens, and fairways broken up by creeks and lagoons with fairway islands to lay up onto
   - **Kitty Litter Dunes** - desert southwest: pot bunkers scattered through every driving and lay-up zone, waste areas, saguaro cactus, rocks in the fairway, canyon walls and mesas
+  - **Calebonia** (par 70, 6,526 yd) - South Carolina lowcountry, after Caledonia Golf & Fish Club: hole-by-hole yardages from the real card (back tees), river marsh down 7 and 14, big waste bunkers, live oaks hung with Spanish moss among the pines, and a pond carry to the 18th green
 - Course themes drive surface colours, sky/fog, tree type, terrain shape and distant scenery
 - Waste areas play easier than bunkers (88% distance); rocks and cactus deflect the ball
 - Terrain with fairway, rough, bunkers, ponds, fringe, sloped greens, trees, OOB. Fairways aren't flat: long gentle swales (~60 m apart) plus small undulations, strength per theme via `"rolls"` in `Course.THEMES` - balls kick and roll with the slopes

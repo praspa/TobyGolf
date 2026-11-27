@@ -248,7 +248,8 @@ func water_at(x: float, z: float) -> Dictionary:
 	return {}
 
 # ------------------------------------------------------------------- trees ---
-## Trees depend on the theme: "pine" (parkland), "palm" (tropical), "cactus" (desert).
+## Trees depend on the theme: "pine" (parkland), "palm" (tropical), "cactus" (desert),
+## "oak" (lowcountry: live oaks hung with Spanish moss, with a third of them pines).
 ## Each keeps the same collision fields: p (base), r (canopy/column radius),
 ## trunk (height where the canopy starts), top.
 func _generate_trees() -> void:
@@ -258,7 +259,7 @@ func _generate_trees() -> void:
 	rng.seed = int(hole["seed"]) * 31
 	var area := bounds.grow(30.0)
 	var attempts := int(area.size.x * area.size.y / 140.0 * density)
-	var keep_out := fw_hw + (9.0 if kind == "pine" else (5.0 if kind == "palm" else 3.0))
+	var keep_out := fw_hw + (9.0 if kind == "pine" or kind == "oak" else (5.0 if kind == "palm" else 3.0))
 	for i in attempts:
 		var x := rng.randf_range(area.position.x, area.end.x)
 		var z := rng.randf_range(area.position.y, area.end.y)
@@ -286,8 +287,11 @@ func _generate_trees() -> void:
 			ok = false
 		if not ok:
 			continue
-		var t := {"kind": kind, "p": Vector3(x, height(x, z), z), "shade": rng.randf()}
-		match kind:
+		var tk := kind
+		if kind == "oak" and rng.randf() < 0.35:
+			tk = "pine"
+		var t := {"kind": tk, "p": Vector3(x, height(x, z), z), "shade": rng.randf()}
+		match tk:
 			"palm":
 				var top := rng.randf_range(7.0, 10.5)
 				t["r"] = rng.randf_range(2.4, 3.4)
@@ -299,6 +303,12 @@ func _generate_trees() -> void:
 				t["r"] = 0.42
 				t["trunk"] = 0.0
 				t["top"] = rng.randf_range(2.6, 4.6)
+				t["yaw"] = rng.randf() * TAU
+			"oak":
+				# wide, low spreading canopy on a stout trunk
+				t["r"] = rng.randf_range(3.6, 5.2)
+				t["trunk"] = rng.randf_range(2.0, 2.8)
+				t["top"] = t["trunk"] + rng.randf_range(4.0, 6.0)
 				t["yaw"] = rng.randf() * TAU
 			_:
 				t["r"] = rng.randf_range(2.0, 3.6)
@@ -484,16 +494,21 @@ func _build_trees() -> Node3D:
 			_build_palms(n)
 		"cactus":
 			_build_cacti(n)
+		"oak":
+			_build_oaks(n, trees.filter(func(t): return t["kind"] == "oak"))
+			_build_pines(n, trees.filter(func(t): return t["kind"] == "pine"))
 		_:
-			_build_pines(n)
+			_build_pines(n, trees)
 	return n
 
-func _build_pines(n: Node3D) -> void:
+func _build_pines(n: Node3D, pines: Array) -> void:
+	if pines.is_empty():
+		return
 	var mat := _instance_mat()
-	var mm_c := _mm(_cyl(0.0, 1.0, 6), trees.size() * 2)
-	var mm_t := _mm(_cyl(0.22, 0.3, 5), trees.size())
-	for i in trees.size():
-		var t: Dictionary = trees[i]
+	var mm_c := _mm(_cyl(0.0, 1.0, 6), pines.size() * 2)
+	var mm_t := _mm(_cyl(0.22, 0.3, 5), pines.size())
+	for i in pines.size():
+		var t: Dictionary = pines[i]
 		var p: Vector3 = t["p"]
 		var r: float = t["r"]
 		var trunk_h: float = t["trunk"]
@@ -510,6 +525,54 @@ func _build_pines(n: Node3D) -> void:
 		mm_t.set_instance_color(i, Color(0.42, 0.28, 0.16))
 	n.add_child(_mmi(mm_c, mat))
 	n.add_child(_mmi(mm_t, mat))
+
+func _build_oaks(n: Node3D, oaks: Array) -> void:
+	# Live oak: thick trunk, three squashed leafy blobs spread wide, and grey-green
+	# strands of Spanish moss hanging from the canopy.
+	if oaks.is_empty():
+		return
+	var mat := _instance_mat()
+	var blob := SphereMesh.new()
+	blob.radius = 1.0
+	blob.height = 2.0
+	blob.radial_segments = 7
+	blob.rings = 4
+	var blobs := 3
+	var mosses := 6
+	var mm_b := _mm(blob, oaks.size() * blobs)
+	var mm_t := _mm(_cyl(0.34, 0.5, 6), oaks.size())
+	var moss := BoxMesh.new()
+	moss.size = Vector3(1, 1, 1)
+	var mm_m := _mm(moss, oaks.size() * mosses)
+	for i in oaks.size():
+		var t: Dictionary = oaks[i]
+		var p: Vector3 = t["p"]
+		var r: float = t["r"]
+		var trunk_h: float = t["trunk"]
+		var top: float = t["top"]
+		var yaw: float = t["yaw"]
+		var shade: float = t["shade"]
+		var leaf := Color(0.14, 0.34 + shade * 0.1, 0.13).lerp(Color(0.22, 0.38, 0.15), shade)
+		var ch := top - trunk_h
+		var mid := trunk_h + ch * 0.5
+		for k in blobs:
+			var a := yaw + TAU * k / blobs
+			var off := Vector3(cos(a), 0, sin(a)) * r * 0.38
+			var s := Vector3(r * 0.66, ch * 0.42, r * 0.66)
+			mm_b.set_instance_transform(i * blobs + k, Transform3D(Basis.from_scale(s), p + off + Vector3(0, mid + (k % 2) * ch * 0.08, 0)))
+			mm_b.set_instance_color(i * blobs + k, leaf.lightened(0.06 * k))
+		mm_t.set_instance_transform(i, Transform3D(Basis.from_scale(Vector3(1, mid, 1)), p + Vector3(0, mid * 0.5 - 0.2, 0)))
+		mm_t.set_instance_color(i, Color(0.34, 0.27, 0.2))
+		for k in mosses:
+			var a := yaw + 0.5 + TAU * k / mosses
+			var d := r * (0.45 + 0.35 * fposmod(shade * 7.0 + k * 0.37, 1.0))
+			var ml := 1.2 + 1.3 * fposmod(shade * 5.0 + k * 0.61, 1.0)
+			var mp := p + Vector3(cos(a) * d, trunk_h + ch * 0.22 - ml * 0.5, sin(a) * d)
+			mm_m.set_instance_transform(i * mosses + k, Transform3D(Basis(Vector3.UP, a).scaled(Vector3(0.35, ml, 0.12)), mp))
+			mm_m.set_instance_color(i * mosses + k, Color(0.58, 0.62, 0.52).darkened(0.08 * (k % 3)))
+	n.add_child(_mmi(mm_b, mat))
+	n.add_child(_mmi(mm_t, mat))
+	n.add_child(_mmi(mm_m, mat))
 
 func _build_palms(n: Node3D) -> void:
 	# leaning segmented trunk + a crown of drooping fronds + a few coconuts
@@ -645,6 +708,10 @@ func _build_scenery() -> Node3D:
 		if mesas:
 			hh = rng.randf_range(30, 75)
 			w = rng.randf_range(110, 220)
+		elif scenery == "treeline":
+			# lowcountry is dead flat: just a low, dark wall of distant woods
+			hh = rng.randf_range(14, 28)
+			w = rng.randf_range(140, 240)
 		elif scenery == "ocean":
 			hh = rng.randf_range(15, 45)
 			w = rng.randf_range(60, 130)

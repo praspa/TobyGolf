@@ -991,7 +991,7 @@ func _on_ball_landed(surface: int, speed: float) -> void:
 func _on_tree_hit(kind: String, solid: bool) -> void:
 	if solid:
 		# cactus is softer and pulpier than a trunk
-		play_sfx(Sfx.wood_clunk(), 0.0 if kind != "cactus" else -4.0, 1.0 if kind == "pine" else (1.25 if kind == "palm" else 0.7))
+		play_sfx(Sfx.wood_clunk(), 0.0 if kind != "cactus" else -4.0, 1.0 if kind == "pine" else (0.85 if kind == "oak" else (1.25 if kind == "palm" else 0.7)))
 	else:
 		play_sfx(Sfx.rustle(), -2.0, _rng.randf_range(0.9, 1.1))
 		if _rng.randf() < 0.6:

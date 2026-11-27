@@ -51,6 +51,20 @@ const THEMES := {
 		"tree": "cactus", "tree_density": 0.3, "scenery": "mesas", "valley": 13.0, "rolls": 1.1, "bumps": 3.5,
 		"rough_name": "Desert scrub",
 	},
+	# South Carolina lowcountry: old rice-field marsh, tea-coloured river water, live
+	# oaks dripping Spanish moss mixed with loblolly pines, dead-flat ground.
+	"lowcountry": {
+		"fairway_a": Color(0.40, 0.70, 0.28), "fairway_b": Color(0.34, 0.62, 0.24),
+		"rough": Color(0.27, 0.50, 0.20), "oob": Color(0.62, 0.58, 0.32),
+		"green_a": Color(0.45, 0.82, 0.38), "green_b": Color(0.435, 0.80, 0.365),
+		"fringe": Color(0.36, 0.67, 0.28), "tee": Color(0.42, 0.73, 0.30),
+		"bunker": Color(0.96, 0.92, 0.80), "waste": Color(0.90, 0.85, 0.70),
+		"water": Color(0.22, 0.40, 0.48, 0.85), "water_bed": Color(0.28, 0.24, 0.14),
+		"ground": Color(0.60, 0.56, 0.30), "hill_a": Color(0.16, 0.32, 0.16), "hill_b": Color(0.24, 0.40, 0.22),
+		"sky_top": Color(0.34, 0.56, 0.90), "sky_horizon": Color(0.84, 0.90, 0.94), "fog": Color(0.86, 0.90, 0.92),
+		"tree": "oak", "tree_density": 0.85, "scenery": "treeline", "valley": 3.0, "rolls": 0.7, "bumps": 1.2,
+		"rough_name": "Rough",
+	},
 }
 
 static func courses() -> Array:
@@ -72,6 +86,12 @@ static func courses() -> Array:
 			"blurb": "Desert southwest. Fairway bunkers in every landing zone, waste areas, cactus and rocks.",
 			"theme": "desert",
 			"holes": _bend_all(_kitty_litter_dunes() + _kitty_litter_dunes_back()),
+		},
+		{
+			"name": "Calebonia",
+			"blurb": "A lowcountry classic on an old rice plantation, after Caledonia in South Carolina. Live oaks and Spanish moss, river marsh, big waste bunkers. Par 70.",
+			"theme": "lowcountry",
+			"holes": _bend_all(_calebonia() + _calebonia_back()),
 		},
 	]
 
@@ -1241,6 +1261,310 @@ static func _kitty_litter_dunes_back() -> Array:
 			"seed": 2118,
 			"wind_max": 5.0,
 			"dogleg": [{"at": 240.0, "deg": -30.0}],
+		},
+	]
+
+# --------------------------------------------------------------- Calebonia ---
+## After Caledonia Golf & Fish Club (Pawleys Island, SC). Par 70, yardages match the
+## real card from the back tees (6,526 yd). Shapes follow the club's hole diagrams:
+## the river runs down the left of 7 and 14, waste bunkers on 3, 4, 9, 10, 13, 15
+## and 17, and 18 lays up short of the pond in front of the clubhouse green.
+static func _calebonia() -> Array:
+	return [
+		{
+			"name": "Welcome Wag",  # 376 yd - shortest par 4, a birdie chance
+			"par": 4,
+			"tee": Vector2(0, 0),
+			"pin": Vector2(-5, -343.7),
+			"fairway": [Vector2(0, -90), Vector2(0, -200), Vector2(-3, -290), Vector2(-5, -318)],
+			"fairway_hw": 15.0,
+			"green": {"c": Vector2(-6, -344), "rx": 13.0, "rz": 12.0, "tilt": Vector2(0.012, -0.015), "und": 0.05, "raise": 0.8},
+			"bunkers": [
+				{"c": Vector2(-20, -190), "rx": 5.0, "rz": 6.0}, {"c": Vector2(-19, -215), "rx": 4.0, "rz": 5.0},
+				{"c": Vector2(19, -262), "rx": 5.0, "rz": 4.0},
+				{"c": Vector2(-22, -338), "rx": 4.0, "rz": 5.0}, {"c": Vector2(10, -330), "rx": 4.0, "rz": 3.0},
+				{"c": Vector2(10, -357), "rx": 4.0, "rz": 4.0},
+			],
+			"water": [],
+			"elev": 0.003,
+			"seed": 3101,
+			"wind_max": 5.0,
+		},
+		{
+			"name": "Rice Paddy Paws",  # 571 yd - three-shotter, deep bunker right of the green
+			"par": 5,
+			"tee": Vector2(0, 0),
+			"pin": Vector2(-7, -521.8),
+			"fairway": [Vector2(0, -30), Vector2(0, -150), Vector2(3, -260), Vector2(0, -380), Vector2(-6, -470), Vector2(-8, -496)],
+			"fairway_hw": 16.0,
+			"green": {"c": Vector2(-8, -523), "rx": 14.0, "rz": 13.0, "tilt": Vector2(-0.014, -0.012), "und": 0.05, "raise": 0.8},
+			"bunkers": [
+				{"c": Vector2(-21, -225), "rx": 5.0, "rz": 6.0}, {"c": Vector2(21, -240), "rx": 5.0, "rz": 5.0},
+				{"c": Vector2(22, -330), "rx": 4.0, "rz": 6.0}, {"c": Vector2(-23, -430), "rx": 4.0, "rz": 4.0},
+				{"c": Vector2(-22, -455), "rx": 4.0, "rz": 5.0},
+				{"c": Vector2(10, -520), "rx": 4.5, "rz": 7.0}, {"c": Vector2(-26, -506), "rx": 3.0, "rz": 4.0},
+			],
+			"water": [],
+			"elev": 0.002,
+			"seed": 3102,
+			"wind_max": 5.0,
+			"dogleg": [{"at": 380.0, "deg": -12.0}],
+		},
+		{
+			"name": "Sandbox Carry",  # 187 yd - all carry over sand to a deep three-tier green
+			"par": 3,
+			"tee": Vector2(0, 0),
+			"pin": Vector2(-5, -170.9),
+			"fairway": [Vector2(-4, -142), Vector2(-5, -150)],
+			"fairway_hw": 9.0,
+			"green": {"c": Vector2(-5, -172), "rx": 11.0, "rz": 13.0, "tilt": Vector2(0.005, -0.022), "und": 0.07, "raise": 0.8},
+			"bunkers": [{"c": Vector2(-19, -168), "rx": 3.0, "rz": 6.0}],
+			"water": [],
+			"waste": [{"c": Vector2(6, -92), "rx": 20.0, "rz": 50.0}, {"c": Vector2(13, -160), "rx": 8.0, "rz": 16.0}],
+			"elev": 0.0,
+			"seed": 3103,
+			"wind_max": 6.0,
+		},
+		{
+			"name": "Lean On Me",  # 396 yd - waste down the right, favour the left
+			"par": 4,
+			"tee": Vector2(0, 0),
+			"pin": Vector2(-10, -361.8),
+			"fairway": [Vector2(0, -30), Vector2(-2, -140), Vector2(-4, -230), Vector2(-8, -310), Vector2(-10, -337)],
+			"fairway_hw": 15.0,
+			"green": {"c": Vector2(-11, -363), "rx": 12.0, "rz": 13.0, "tilt": Vector2(0.015, -0.01), "und": 0.05, "raise": 0.8},
+			"bunkers": [{"c": Vector2(5, -347), "rx": 4.0, "rz": 5.0}],
+			"water": [{"c": Vector2(-45, -170), "rx": 10.0, "rz": 14.0}],
+			"waste": [{"c": Vector2(31, -205), "rx": 12.0, "rz": 105.0}, {"c": Vector2(-28, -352), "rx": 7.0, "rz": 16.0}],
+			"elev": 0.002,
+			"seed": 3104,
+			"wind_max": 5.0,
+			"dogleg": [{"at": 240.0, "deg": -15.0}],
+		},
+		{
+			"name": "Up On The Porch",  # 419 yd - narrows past the bunkers, elevated green
+			"par": 4,
+			"tee": Vector2(0, 0),
+			"pin": Vector2(-4, -382.8),
+			"fairway": [Vector2(0, -35), Vector2(0, -150), Vector2(2, -260), Vector2(-2, -340), Vector2(-4, -358)],
+			"fairway_hw": 14.0,
+			"green": {"c": Vector2(-5, -384), "rx": 12.0, "rz": 11.0, "tilt": Vector2(-0.01, -0.016), "und": 0.05, "raise": 1.8},
+			"bunkers": [{"c": Vector2(17, -225), "rx": 5.0, "rz": 6.0}, {"c": Vector2(14, -247), "rx": 3.0, "rz": 4.0}],
+			"water": [{"c": Vector2(-32, -402), "rx": 9.0, "rz": 15.0}],
+			"elev": 0.006,
+			"seed": 3105,
+			"wind_max": 5.0,
+			"dogleg": [{"at": 270.0, "deg": -10.0}],
+		},
+		{
+			"name": "Deep Dish",  # 157 yd - very deep green, trouble left
+			"par": 3,
+			"tee": Vector2(0, 0),
+			"pin": Vector2(-3, -143.9),
+			"fairway": [Vector2(-2, -108), Vector2(-3, -118)],
+			"fairway_hw": 9.0,
+			"green": {"c": Vector2(-3, -145), "rx": 9.0, "rz": 16.0, "tilt": Vector2(0.012, -0.015), "und": 0.05, "raise": 0.8},
+			"bunkers": [
+				{"c": Vector2(-15, -150), "rx": 3.0, "rz": 6.0}, {"c": Vector2(-14, -134), "rx": 3.0, "rz": 3.0},
+				{"c": Vector2(-12, -115), "rx": 4.0, "rz": 3.0}, {"c": Vector2(-8, -102), "rx": 3.0, "rz": 3.0},
+				{"c": Vector2(9, -128), "rx": 2.5, "rz": 3.0},
+			],
+			"water": [],
+			"elev": 0.0,
+			"seed": 3106,
+			"wind_max": 6.0,
+		},
+		{
+			"name": "River Retriever",  # 399 yd - river all down the left, biggest green
+			"par": 4,
+			"tee": Vector2(0, 0),
+			"pin": Vector2(2, -364.7),
+			"fairway": [Vector2(0, -30), Vector2(2, -150), Vector2(4, -260), Vector2(2, -330), Vector2(1, -340)],
+			"fairway_hw": 16.0,
+			"green": {"c": Vector2(1, -366), "rx": 17.0, "rz": 15.0, "tilt": Vector2(-0.012, -0.012), "und": 0.06, "raise": 0.8},
+			"bunkers": [{"c": Vector2(-21, -300), "rx": 4.0, "rz": 20.0}, {"c": Vector2(-20, -338), "rx": 4.0, "rz": 5.0}],
+			"water": [{"c": Vector2(-50, -190), "rx": 20.0, "rz": 230.0}],
+			"elev": 0.0,
+			"seed": 3107,
+			"wind_max": 6.0,
+		},
+		{
+			"name": "Fetch Across",  # 528 yd - reachable in two if the drive clears the bunkers
+			"par": 5,
+			"tee": Vector2(0, 0),
+			"pin": Vector2(1, -482.9),
+			"fairway": [Vector2(0, -70), Vector2(0, -180), Vector2(3, -300), Vector2(2, -420), Vector2(0, -440)],
+			"fairway_hw": 17.0,
+			"green": {"c": Vector2(1, -486), "rx": 11.0, "rz": 14.0, "tilt": Vector2(0.012, -0.014), "und": 0.05, "raise": 0.8},
+			"bunkers": [
+				{"c": Vector2(-21, -238), "rx": 5.0, "rz": 6.0}, {"c": Vector2(20, -250), "rx": 4.0, "rz": 5.0},
+				{"c": Vector2(19, -274), "rx": 3.0, "rz": 4.0},
+			],
+			"water": [{"c": Vector2(5, -38), "rx": 25.0, "rz": 13.0}, {"c": Vector2(-6, -457), "rx": 30.0, "rz": 9.0}],
+			"elev": 0.0,
+			"seed": 3108,
+			"wind_max": 5.5,
+		},
+		{
+			"name": "Butterfly Biscuit",  # 118 yd - shortest, not easiest: a wide two-lobed green over sand
+			"par": 3,
+			"tee": Vector2(0, 0),
+			"pin": Vector2(4, -107.5),
+			"fairway": [Vector2(0, -80), Vector2(0, -86)],
+			"fairway_hw": 10.0,
+			"green": {"c": Vector2(0, -108), "rx": 18.0, "rz": 9.0, "tilt": Vector2(-0.018, -0.01), "und": 0.08, "raise": 0.8},
+			"bunkers": [{"c": Vector2(-14, -120), "rx": 5.0, "rz": 2.5}, {"c": Vector2(3, -97), "rx": 2.0, "rz": 2.5}, {"c": Vector2(-21, -100), "rx": 3.0, "rz": 4.0}],
+			"water": [],
+			"waste": [{"c": Vector2(-3, -55), "rx": 22.0, "rz": 22.0}],
+			"elev": 0.0,
+			"seed": 3109,
+			"wind_max": 6.5,
+		},
+	]
+
+static func _calebonia_back() -> Array:
+	return [
+		{
+			"name": "Waste Not",  # 553 yd - big waste bunker right of the green: lay up left if you can't carry it
+			"par": 5,
+			"tee": Vector2(0, 0),
+			"pin": Vector2(7, -504),
+			"fairway": [Vector2(0, -35), Vector2(0, -150), Vector2(-5, -270), Vector2(-8, -390), Vector2(-2, -460), Vector2(4, -480)],
+			"fairway_hw": 16.0,
+			"green": {"c": Vector2(8, -507), "rx": 12.0, "rz": 13.0, "tilt": Vector2(-0.012, -0.014), "und": 0.05, "raise": 0.8},
+			"bunkers": [{"c": Vector2(-24, -250), "rx": 5.0, "rz": 6.0}, {"c": Vector2(-8, -507), "rx": 3.0, "rz": 5.0}],
+			"water": [{"c": Vector2(-26, -30), "rx": 13.0, "rz": 12.0}],
+			"waste": [{"c": Vector2(24, -425), "rx": 12.0, "rz": 60.0}],
+			"elev": 0.002,
+			"seed": 3110,
+			"wind_max": 5.0,
+		},
+		{
+			"name": "Creekside Sit",  # 167 yd - pond and creek left; left pins need more club
+			"par": 3,
+			"tee": Vector2(0, 0),
+			"pin": Vector2(1, -152.9),
+			"fairway": [Vector2(2, -118), Vector2(2, -128)],
+			"fairway_hw": 9.0,
+			"green": {"c": Vector2(2, -153), "rx": 10.0, "rz": 15.0, "tilt": Vector2(0.015, -0.012), "und": 0.05, "raise": 0.8},
+			"bunkers": [{"c": Vector2(15, -160), "rx": 3.0, "rz": 3.0}, {"c": Vector2(14, -146), "rx": 2.5, "rz": 3.0}],
+			"water": [{"c": Vector2(-25, -158), "rx": 11.0, "rz": 20.0}, {"c": Vector2(-12, -118), "rx": 3.5, "rz": 18.0}],
+			"elev": 0.0,
+			"seed": 3111,
+			"wind_max": 6.0,
+		},
+		{
+			"name": "Drop Off",  # 405 yd - severe fall-off right of the green
+			"par": 4,
+			"tee": Vector2(0, 0),
+			"pin": Vector2(-6, -369.8),
+			"fairway": [Vector2(0, -40), Vector2(0, -150), Vector2(-4, -250), Vector2(-6, -330), Vector2(-6, -345)],
+			"fairway_hw": 15.0,
+			"green": {"c": Vector2(-6, -371), "rx": 11.0, "rz": 14.0, "tilt": Vector2(0.02, -0.01), "und": 0.05, "raise": 1.2},
+			"bunkers": [{"c": Vector2(17, -222), "rx": 4.0, "rz": 5.0}, {"c": Vector2(16, -250), "rx": 5.0, "rz": 6.0}],
+			"water": [{"c": Vector2(-32, -45), "rx": 17.0, "rz": 26.0}],
+			"waste": [{"c": Vector2(20, -50), "rx": 8.0, "rz": 10.0}],
+			"elev": 0.002,
+			"seed": 3112,
+			"wind_max": 5.5,
+			"dogleg": [{"at": 200.0, "deg": -12.0}],
+		},
+		{
+			"name": "Boomerang",  # 398 yd - hard dogleg left; cut the corner to shorten it
+			"par": 4,
+			"tee": Vector2(0, 0),
+			"pin": Vector2(0, -364),
+			"fairway": [Vector2(0, -40), Vector2(0, -150), Vector2(0, -210), Vector2(0, -290), Vector2(0, -340)],
+			"fairway_hw": 17.0,
+			"green": {"c": Vector2(0, -366), "rx": 10.0, "rz": 10.0, "tilt": Vector2(0.015, -0.015), "und": 0.05, "raise": 0.8},
+			"bunkers": [],
+			"water": [{"c": Vector2(-13, -384), "rx": 6.0, "rz": 6.0}],
+			"waste": [
+				{"c": Vector2(-29, -155), "rx": 10.0, "rz": 45.0}, {"c": Vector2(29, -218), "rx": 12.0, "rz": 30.0},
+				{"c": Vector2(21, -292), "rx": 6.0, "rz": 25.0}, {"c": Vector2(-15, -350), "rx": 6.0, "rz": 14.0},
+			],
+			"elev": 0.002,
+			"seed": 3113,
+			"wind_max": 5.0,
+			"dogleg": [{"at": 210.0, "deg": -50.0}],
+		},
+		{
+			"name": "Waccamaw Walk",  # 415 yd - river all down the left, long deep green
+			"par": 4,
+			"tee": Vector2(0, 0),
+			"pin": Vector2(-5, -378.9),
+			"fairway": [Vector2(0, -30), Vector2(1, -150), Vector2(2, -260), Vector2(-2, -330), Vector2(-4, -355)],
+			"fairway_hw": 15.0,
+			"green": {"c": Vector2(-5, -381), "rx": 11.0, "rz": 17.0, "tilt": Vector2(-0.014, -0.012), "und": 0.05, "raise": 0.8},
+			"bunkers": [{"c": Vector2(-20, -220), "rx": 4.0, "rz": 16.0}, {"c": Vector2(-20, -268), "rx": 3.0, "rz": 6.0}, {"c": Vector2(8, -372), "rx": 3.0, "rz": 5.0}],
+			"water": [{"c": Vector2(-48, -200), "rx": 20.0, "rz": 240.0}],
+			"elev": 0.0,
+			"seed": 3114,
+			"wind_max": 6.0,
+			"dogleg": [{"at": 270.0, "deg": -12.0}],
+		},
+		{
+			"name": "Big Stretch",  # 462 yd - the longest par 4: two big shots
+			"par": 4,
+			"tee": Vector2(0, 0),
+			"pin": Vector2(-3, -421.9),
+			"fairway": [Vector2(0, -70), Vector2(0, -170), Vector2(3, -280), Vector2(0, -380), Vector2(-2, -398)],
+			"fairway_hw": 15.0,
+			"green": {"c": Vector2(-3, -424), "rx": 11.0, "rz": 11.0, "tilt": Vector2(0.012, -0.012), "und": 0.05, "raise": 0.8},
+			"bunkers": [{"c": Vector2(12, -417), "rx": 3.0, "rz": 3.0}],
+			"water": [],
+			"waste": [{"c": Vector2(5, -42), "rx": 10.0, "rz": 26.0}, {"c": Vector2(-25, -215), "rx": 9.0, "rz": 55.0}],
+			"elev": 0.002,
+			"seed": 3115,
+			"wind_max": 5.0,
+			"dogleg": [{"at": 300.0, "deg": -18.0}],
+		},
+		{
+			"name": "Doggone Tough",  # 417 yd - the hardest hole: drive left, then carry the pond to the green
+			"par": 4,
+			"tee": Vector2(0, 0),
+			"pin": Vector2(10, -379),
+			"fairway": [Vector2(0, -35), Vector2(-3, -150), Vector2(-6, -260), Vector2(-6, -320)],
+			"fairway_hw": 15.0,
+			"green": {"c": Vector2(10, -382), "rx": 13.0, "rz": 11.0, "tilt": Vector2(-0.012, -0.015), "und": 0.05, "raise": 0.8},
+			"bunkers": [
+				{"c": Vector2(14, -130), "rx": 4.0, "rz": 5.0}, {"c": Vector2(13, -165), "rx": 3.0, "rz": 4.0},
+				{"c": Vector2(15, -195), "rx": 4.0, "rz": 5.0}, {"c": Vector2(-21, -215), "rx": 3.0, "rz": 4.0},
+				{"c": Vector2(-6, -392), "rx": 3.0, "rz": 4.0},
+			],
+			"water": [{"c": Vector2(13, -341), "rx": 22.0, "rz": 15.0}],
+			"elev": 0.0,
+			"seed": 3116,
+			"wind_max": 5.5,
+		},
+		{
+			"name": "Beach Day",  # 175 yd - carry the sand; green much deeper on the right
+			"par": 3,
+			"tee": Vector2(0, 0),
+			"pin": Vector2(4, -159.8),
+			"fairway": [Vector2(2, -128), Vector2(2, -134)],
+			"fairway_hw": 8.0,
+			"green": {"c": Vector2(2, -160), "rx": 10.0, "rz": 13.0, "tilt": Vector2(-0.012, -0.015), "und": 0.05, "raise": 0.8},
+			"bunkers": [{"c": Vector2(-12, -160), "rx": 3.0, "rz": 8.0}, {"c": Vector2(2, -176), "rx": 9.0, "rz": 3.0}, {"c": Vector2(-2, -144), "rx": 2.0, "rz": 2.5}],
+			"water": [],
+			"waste": [{"c": Vector2(0, -80), "rx": 20.0, "rz": 46.0}],
+			"elev": 0.0,
+			"seed": 3117,
+			"wind_max": 6.0,
+		},
+		{
+			"name": "Clubhouse Splash",  # 383 yd - lay up off the tee, then over the pond to a very deep green
+			"par": 4,
+			"tee": Vector2(0, 0),
+			"pin": Vector2(5, -350),
+			"fairway": [Vector2(0, -35), Vector2(-3, -150), Vector2(-6, -230), Vector2(-6, -245)],
+			"fairway_hw": 16.0,
+			"green": {"c": Vector2(5, -346), "rx": 12.0, "rz": 15.0, "tilt": Vector2(0.012, -0.016), "und": 0.05, "raise": 0.8},
+			"bunkers": [{"c": Vector2(8, -215), "rx": 3.0, "rz": 4.0}, {"c": Vector2(-8, -336), "rx": 3.0, "rz": 3.0}, {"c": Vector2(12, -364), "rx": 4.0, "rz": 2.5}],
+			"water": [{"c": Vector2(40, -170), "rx": 18.0, "rz": 90.0}, {"c": Vector2(8, -292), "rx": 55.0, "rz": 30.0}],
+			"elev": 0.0,
+			"seed": 3118,
+			"wind_max": 5.5,
 		},
 	]
 
